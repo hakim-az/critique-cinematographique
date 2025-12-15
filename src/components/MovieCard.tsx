@@ -1,0 +1,139 @@
+import { Trash2, Plus } from "lucide-react";
+import RatingStars from "./RatingStars";
+import type { Movie } from "../types";
+
+// props
+interface IProps {
+  movie: Movie;
+  onAddReview: (movieId: number, review: string) => void;
+  onRateMovie: (movieId: number, rating: number) => void;
+  onDeleteMovie: (movieId: number) => void;
+}
+
+export default function MovieCard({
+  movie,
+  onAddReview,
+  onRateMovie,
+  onDeleteMovie,
+}: IProps) {
+  const handleAddReview = () => {
+    const review = prompt("Votre critique:");
+    if (review && review.trim()) {
+      onAddReview(movie.id, review);
+    }
+  };
+
+  const handleRate = (rating: number) => {
+    onRateMovie(movie.id, rating);
+  };
+
+  return (
+    <div className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow duration-300 border border-gray-100">
+      {/* Header */}
+      <div className="bg-linear-to-r from-purple-600 to-indigo-600 px-6 py-4">
+        <div className="flex items-start justify-between">
+          <div className="flex-1">
+            <h2 className="text-2xl font-bold text-white mb-1">
+              {movie.title}
+            </h2>
+            <div className="flex items-center gap-4 text-purple-100 text-sm">
+              <span className="flex items-center gap-1">
+                <svg
+                  className="w-4 h-4"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path d="M10 2a8 8 0 100 16 8 8 0 000-16zm1 11H9v-2h2v2zm0-4H9V5h2v4z" />
+                </svg>
+                {movie.year}
+              </span>
+              <span className="flex items-center gap-1">
+                <svg
+                  className="w-4 h-4"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" />
+                </svg>
+                {movie.director}
+              </span>
+            </div>
+          </div>
+          <button
+            onClick={() => onDeleteMovie(movie.id)}
+            className="ml-4 p-2 rounded-lg bg-white/20 hover:bg-white/30 text-white transition-colors"
+            title="Supprimer ce film"
+          >
+            <Trash2 size={18} />
+          </button>
+        </div>
+      </div>
+
+      {/* Content */}
+      <div className="p-6 space-y-5">
+        {/* Description */}
+        <p className="text-gray-700 leading-relaxed">{movie.description}</p>
+
+        {/* Rating */}
+        <div className="flex items-center gap-3 py-3">
+          <span className="text-sm font-medium text-gray-600">Note:</span>
+          <RatingStars
+            rating={movie.rating}
+            onRatingChange={handleRate}
+            interactive={true}
+          />
+          <span className="text-sm text-gray-500">({movie.rating}/5)</span>
+        </div>
+
+        {/* Reviews Section */}
+        <div className="border-t border-gray-200 pt-5">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-lg font-semibold text-gray-800">
+              Critiques
+              <span className="ml-2 text-sm font-normal text-gray-500">
+                ({movie.reviews.length})
+              </span>
+            </h3>
+          </div>
+
+          {movie.reviews.length === 0 ? (
+            <div className="text-center py-8 bg-gray-50 rounded-lg">
+              <p className="text-gray-400 text-sm">
+                Aucune critique pour le moment
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-3 max-h-64 overflow-y-auto pr-2">
+              {movie.reviews.map((review, index) => (
+                <div
+                  key={index}
+                  className="bg-gray-50 rounded-lg p-4 border border-gray-100 hover:border-purple-200 transition-colors"
+                >
+                  <div className="flex gap-3">
+                    <div className="shrink-0 w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">
+                      <span className="text-purple-600 text-xs font-semibold">
+                        {index + 1}
+                      </span>
+                    </div>
+                    <p className="text-gray-700 text-sm leading-relaxed flex-1">
+                      {review}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Add Review Button */}
+        <button
+          onClick={handleAddReview}
+          className="w-full bg-linear-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-medium py-3 px-4 rounded-lg transition-all duration-200 flex items-center justify-center gap-2 shadow-md hover:shadow-lg"
+        >
+          <Plus size={20} />
+          Ajouter une critique
+        </button>
+      </div>
+    </div>
+  );
+}
