@@ -73,6 +73,14 @@ export default function App() {
     }
   };
 
+  const handleEditMovie = (movieId: number, updatedMovie: Partial<Movie>) => {
+    setMovies((prev) =>
+      prev.map((movie) =>
+        movie.id === movieId ? { ...movie, ...updatedMovie } : movie
+      )
+    );
+  };
+
   const filteredMovies = movies.filter(
     (movie) =>
       movie.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -99,6 +107,7 @@ export default function App() {
         onAddReview={handleAddReview}
         onRateMovie={handleRateMovie}
         onDeleteMovie={handleDeleteMovie}
+        onEditMovie={handleEditMovie}
       />
     </div>
   );

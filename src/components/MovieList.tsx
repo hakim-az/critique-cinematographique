@@ -8,6 +8,7 @@ interface IProps {
   onAddReview: (movieId: number, review: string) => void;
   onRateMovie: (movieId: number, rating: number) => void;
   onDeleteMovie: (movieId: number) => void;
+  onEditMovie: (movieId: number, updatedMovie: Partial<Movie>) => void;
 }
 
 function MovieList({
@@ -15,6 +16,7 @@ function MovieList({
   onAddReview,
   onRateMovie,
   onDeleteMovie,
+  onEditMovie,
 }: IProps) {
   if (movies.length === 0) {
     return (
@@ -31,6 +33,7 @@ function MovieList({
           onAddReview={onAddReview}
           onRateMovie={onRateMovie}
           onDeleteMovie={onDeleteMovie}
+          onEditMovie={onEditMovie}
         />
       ))}
     </div>
